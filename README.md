@@ -1,30 +1,66 @@
-# Student Management System — Python OOP
+# Student Management System — Python + SQLite
 
-A beginner-level Python project demonstrating student records with object-oriented programming.
+A command-line Student Management System built with Python OOP and SQLite. It supports complete student-record CRUD operations, validation, search, a summary dashboard and CSV export.
 
-## Current implementation
-- Student class with roll number, name, age, course, email and phone fields.
-- Getter methods for roll number, name, age and course.
-- Setter methods for name, age and course.
-- display() method to print student details.
-- Two sample objects (Rahul and Priya) to demonstrate class instantiation.
+## Features
+- Add student records with roll number, name, age, course, email and phone.
+- View all saved student records in a readable table.
+- Search by roll number, name, course or email.
+- Update existing student details.
+- Delete records with an explicit confirmation.
+- Validate required fields, age, email and phone number.
+- Prevent duplicate roll numbers and email addresses.
+- Persist records in a local SQLite database (students.db), created automatically.
+- Dashboard with total students, distinct courses and average age.
+- Export records to CSV for Excel and reporting.
+- Uses parameterized SQL queries and Python's built-in SQLite library.
 
-## Project preview
-![Student records dashboard concept](assets/student-management-preview.svg)
+## Requirements
+- Python 3.9 or later
+- No third-party packages required.
 
-> The image is a visual concept for the project page, not a screenshot of a running GUI. The current Python source is a console-based OOP demonstration.
+## Run locally
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Open the terminal in that folder.
+4. Run:
 
-## Tech stack
-Python · Classes and objects · Encapsulation fundamentals · Getter and setter methods
+    python main.py
 
-## Run
-python "student model.py"
+On Windows, if python is not recognized, try py main.py.
 
-## Source
-[Student model](student%20model.py)
+## Menu
+| Option | Action |
+|---|---|
+| 1 | Add student |
+| 2 | View all students |
+| 3 | Search student |
+| 4 | Update student |
+| 5 | Delete student |
+| 6 | Dashboard / summary |
+| 7 | Export records to CSV |
+| 0 | Exit |
 
-## Project page
-[Open the project showcase](https://lakshaykumar20054-debug.github.io/student-management-/)
+## Data and privacy
+The application starts with an empty database. It does not insert invented student records. Add records that you are authorized to store. The database is saved locally as students.db; this file is intentionally excluded from Git so personal student data is not accidentally published. CSV exports are also excluded from Git.
+
+For a clean demo, add a few clearly identified test records yourself. Do not upload real students' personal information to a public repository.
+
+## Project structure
+    student-management-/
+    ├── main.py              # Menu and application workflow
+    ├── student.py           # Student model and validation
+    ├── database.py          # SQLite database and CRUD operations
+    ├── studentdao.py        # Backward-compatible DAO wrapper
+    ├── student model.py     # Backward-compatible model import
+    ├── requirements.txt     # No external dependencies
+    └── README.md
+
+## Technical concepts demonstrated
+Python classes and objects, dataclasses, encapsulation, input validation, exception handling, SQLite, SQL CRUD, parameterized queries, indexing, CSV export and modular project structure.
+
+## Limitations
+This is an educational local terminal project, not a hosted student-information system. It has no login/role management, cloud synchronization or multi-user access controls. Keep the local database private and backed up.
 
 ## Author
 Lakshay Kumar · [GitHub](https://github.com/lakshaykumar20054-debug)
