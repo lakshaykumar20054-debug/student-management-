@@ -87,6 +87,8 @@ class StudentIn(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, value):
+        if value is None:
+            return None
         if not re.fullmatch(r"[0-9+()\-\s]{7,20}", value):
             raise ValueError("Enter a valid phone number (7–20 characters).")
         return value
