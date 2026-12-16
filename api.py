@@ -31,6 +31,10 @@ def init_db():
                 updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             )
         """)
+        con.execute("ALTER TABLE students ALTER COLUMN age DROP NOT NULL")
+        con.execute("ALTER TABLE students ALTER COLUMN course DROP NOT NULL")
+        con.execute("ALTER TABLE students ALTER COLUMN email DROP NOT NULL")
+        con.execute("ALTER TABLE students ALTER COLUMN phone DROP NOT NULL")
         con.execute("CREATE INDEX IF NOT EXISTS idx_students_name ON students(name)")
         con.execute("CREATE INDEX IF NOT EXISTS idx_students_course ON students(course)")
 
@@ -55,22 +59,26 @@ app.add_middleware(
 class StudentIn(BaseModel):
     roll_no: str = Field(min_length=1, max_length=40)
     name: str = Field(min_length=1, max_length=120)
-    age: int = Field(ge=1, le=120)
-    course: str = Field(min_length=1, max_length=120)
-    email: str = Field(min_length=5, max_length=254)
-    phone: str = Field(min_length=7, max_length=20)
+    age: Optional[int] = Field(default=None, ge=1, le=120)
+    course: Optional[str] = Field(default=None, max_length=120)
+    email: Optional[str] = Field(default=None, max_length=254)
+    phone: Optional[str] = Field(default=None, max_length=20)
 
     @field_validator("roll_no", "name", "course", "email", "phone")
     @classmethod
     def strip_text(cls, value):
+        if value is None:
+            return None
         value = value.strip()
         if not value:
-            raise ValueError("This field cannot be blank.")
+            return None
         return value
 
     @field_validator("email")
     @classmethod
     def validate_email(cls, value):
+        if value is None:
+            return None
         value = value.lower()
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
             raise ValueError("Enter a valid email address.")
@@ -136,7 +144,7 @@ def add_student(student: StudentIn, x_api_key: Optional[str] = Header(default=No
                 VALUES (%s, %s, %s, %s, %s, %s)
                 RETURNING roll_no, name, age, course, created_at
             """, (student.roll_no, student.name, student.age, student.course,
-                  student.email.lower(), student.phone)).fetchone()
+                  student.email.lower() if student.email else None, student.phone)).fetchone()
         return row
     except psycopg.errors.UniqueViolation:
         raise HTTPException(status_code=409, detail="Roll number or email already exists.")
@@ -149,7 +157,7 @@ def update_student(roll_no: str, student: StudentIn, x_api_key: Optional[str] = 
             row = con.execute("""
                 UPDATE students SET name=%s, age=%s, course=%s, email=%s, phone=%s, updated_at=NOW()
                 WHERE roll_no=%s RETURNING roll_no, name, age, course, created_at
-            """, (student.name, student.age, student.course, student.email.lower(),
+            """, (student.name, student.age, student.course, student.email.lower() if student.email else None,
                   student.phone, roll_no)).fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="Student not found.")
