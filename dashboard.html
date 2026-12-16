@@ -14,7 +14,7 @@
 <section class="card table-card"><div class="card-head"><h2>Student Directory</h2><span class="hint" id="count">—</span></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>COURSE</th><th>CREATED</th><th>RECORD</th><th>ACTIONS</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>No matching student records. Try another search or filter.</div></section><div class="footer"><span>Designed by Lakshay Kumar · Python + PostgreSQL</span><span>Live hosted database · Public portfolio view</span></div></main>
 <div class="modal" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-panel">
 <div class="modal-head"><h2 id="modalTitle">Add Student</h2><button class="btn small" id="closeModal" type="button">✕</button></div>
-<form id="studentForm"><div class="form-grid">
+<form id="studentForm"><p class="hint" style="margin:0 0 13px">Only Roll Number and Full Name are required. Add the other details whenever you know them.</p><div class="form-grid">
 <div class="form-field"><label for="fRoll">Roll Number</label><input id="fRoll" name="roll_no" required maxlength="40" placeholder="STU013"></div>
 <div class="form-field"><label for="fName">Full Name</label><input id="fName" name="name" required maxlength="120" placeholder="Student name"></div>
 <div class="form-field"><label for="fAge">Age <span class="hint">(optional)</span></label><input id="fAge" name="age" type="number" min="1" max="120" placeholder="Leave blank if unknown"></div>
