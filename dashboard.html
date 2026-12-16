@@ -10,7 +10,7 @@
 <section class="layout"><article class="card"><div class="card-head"><h2>Monthly Record Activity</h2><span class="hint">BASED ON SQL CREATED DATE</span></div><div class="bars" id="bars" aria-label="Monthly enrolment trend"></div></article><article class="card"><div class="card-head"><h2>Course Distribution</h2><span class="hint">LIVE SQL SHARE</span></div><div class="donut-area"><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div></article></section>
 <section class="card table-card"><div class="card-head"><h2>Student Directory</h2><span class="hint" id="count">—</span></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>COURSE</th><th>YEAR</th><th>ATTENDANCE</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>No matching student records. Try another search or filter.</div></section><div class="footer"><span>Designed by Lakshay Kumar · Python + PostgreSQL</span><span>Live hosted database · Public portfolio view</span></div></main>
 <script>
-const API_BASE_URL = "https://YOUR-RENDER-SERVICE.onrender.com";
+const API_BASE_URL = "https://student-management-api-ykin.onrender.com";
 let records = [];
 let summary = null;
 const rows=document.getElementById("rows"),search=document.getElementById("search"),course=document.getElementById("course");
