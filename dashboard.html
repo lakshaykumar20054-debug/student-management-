@@ -37,7 +37,7 @@ function render(){
  document.getElementById("total").textContent=records.length;
  document.getElementById("averageAge").textContent=records.length?(records.reduce((s,x)=>s+Number(x.age),0)/records.length).toFixed(1):"—";
  document.getElementById("courses").textContent=new Set(records.map(x=>x.course)).size;
- rows.innerHTML=data.map(x=>'<tr><td class="student">'+escapeHtml(x.name)+'<small>'+escapeHtml(x.email||"SQL record")+'</small></td><td>'+escapeHtml(x.roll_no)+'</td><td>'+escapeHtml(x.course)+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td>—</td><td><span class="pill">Stored</span></td><td><button class="btn small editStudent" data-roll="'+escapeHtml(x.roll_no)+'">Edit</button> <button class="btn small danger deleteStudent" data-roll="'+escapeHtml(x.roll_no)+'">Delete</button></td></tr>').join("");
+ rows.innerHTML=data.map(x=>'<tr><td class="student">'+escapeHtml(x.name)+'<small>'+escapeHtml(x.email||"Student record")+'</small></td><td>'+escapeHtml(x.roll_no)+'</td><td>'+escapeHtml(x.course)+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><span class="pill">Available</span></td><td><button class="btn small editStudent" data-roll="'+escapeHtml(x.roll_no)+'">Edit</button> <button class="btn small danger deleteStudent" data-roll="'+escapeHtml(x.roll_no)+'">Delete</button></td></tr>').join("");
  document.getElementById("count").textContent="Showing "+data.length+" of "+records.length+" records";
  document.getElementById("empty").hidden=data.length>0;
  const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d;});
