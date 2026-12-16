@@ -46,6 +46,14 @@ The application starts with an empty database. It does not insert invented stude
 
 For a clean demo, add a few clearly identified test records yourself. Do not upload real students' personal information to a public repository.
 
+## Run automated tests
+
+Run the built-in test suite from the repository root:
+
+    python -m unittest discover -s tests -v
+
+The tests cover adding, reading, searching, updating, deleting, duplicate-key protection, validation, summary statistics and CSV export.
+
 ## Project structure
     student-management-/
     ├── main.py              # Menu and application workflow
