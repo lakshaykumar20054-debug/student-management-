@@ -1,1 +1,4 @@
-# No third-party packages required. Uses Python standard library (3.9+).
+# Hosted FastAPI service dependencies
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+psycopg[binary]>=3.1,<4.0
