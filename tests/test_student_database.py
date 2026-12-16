@@ -1,4 +1,5 @@
 """Automated tests for the Student Management System data layer."""
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -30,7 +31,7 @@ class StudentDatabaseTests(unittest.TestCase):
 
     def test_duplicate_roll_number_is_rejected(self):
         self.db.add_student(self.sample())
-        with self.assertRaises(Exception):
+        with self.assertRaises(sqlite3.IntegrityError):
             self.db.add_student(self.sample(email="another@example.com"))
 
     def test_delete_record(self):
