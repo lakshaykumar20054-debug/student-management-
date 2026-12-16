@@ -66,6 +66,23 @@ python -m unittest discover -s tests -v
 ```
 Tests use a temporary database and do not change application records.
 
+## Run the hosted API locally
+Install the dependencies and provide your own PostgreSQL connection string and private admin key through environment variables. Do not commit secrets or paste them into public files.
+
+```bash
+python -m pip install -r requirements.txt
+uvicorn api:app --reload
+```
+
+Set `DATABASE_URL` and `ADMIN_API_KEY` in your local environment before starting the API. The database user needs permission to create the `students` table and indexes on first startup.
+
+## Automated checks
+GitHub Actions runs the SQLite unit-test suite on pushes and pull requests. Run the same checks locally with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## API endpoints
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -81,6 +98,7 @@ Tests use a temporary database and do not change application records.
 student-management-/
 ├── assets/student-management-preview.svg
 ├── tests/test_student_database.py
+├── .github/workflows/python-tests.yml
 ├── api.py
 ├── dashboard.html
 ├── database.py
