@@ -72,14 +72,14 @@ class StudentIn(BaseModel):
     @classmethod
     def validate_email(cls, value):
         value = value.lower()
-        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", value):
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
             raise ValueError("Enter a valid email address.")
         return value
 
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, value):
-        if not re.fullmatch(r"[0-9+()\\-\\s]{7,20}", value):
+        if not re.fullmatch(r"[0-9+()\-\s]{7,20}", value):
             raise ValueError("Enter a valid phone number (7–20 characters).")
         return value
 
