@@ -63,6 +63,7 @@ def update():
         return
     print("Press Enter to keep the current value.")
     student = ask_student(old)
+    student.roll_no = old["roll_no"]  # Roll number is the primary key and stays unchanged.
     if db.update_student(student):
         print("Student record updated successfully.")
 
