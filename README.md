@@ -1,35 +1,44 @@
-# Student Management System — Python + SQLite
+# Student Management System — Python, SQLite & Analytics Dashboard
 
-A command-line Student Management System built with Python OOP and SQLite. It supports complete student-record CRUD operations, validation, search, a summary dashboard and CSV export.
+A modular student-record management application built with Python OOP and SQLite, paired with a responsive portfolio analytics dashboard.
 
-## Features
-- Add student records with roll number, name, age, course, email and phone.
-- View all saved student records in a readable table.
-- Search by roll number, name, course or email.
-- Update existing student details.
-- Delete records with an explicit confirmation.
+> **Demo-data note:** The dashboard uses synthetic sample records and illustrative KPI/trend values. It is a portfolio demonstration, not live institutional data. The Python application uses its own local SQLite database and starts empty.
+
+## Project highlights
+
+- Create, view, search, update and delete student records.
 - Validate required fields, age, email and phone number.
-- Prevent duplicate roll numbers and email addresses.
-- Persist records in a local SQLite database (students.db), created automatically.
-- Dashboard with total students, distinct courses and average age.
-- Export records to CSV for Excel and reporting.
-- Uses parameterized SQL queries and Python's built-in SQLite library.
+- Enforce unique roll numbers and email addresses.
+- Store records persistently in a local SQLite database.
+- View summary KPIs: total students, distinct courses and average age.
+- Export saved records to CSV for Excel and reporting.
+- Responsive dark navy and teal dashboard with search, course/status filters, enrolment trend, course distribution and sample student directory.
+- Export dashboard demonstration records to CSV.
+- Automated unit tests for database operations and validation.
 
-## Requirements
-- Python 3.9 or later
-- No third-party packages required.
+## Dashboard preview
 
-## Run locally
+Open [dashboard.html](dashboard.html) in a browser, or use the GitHub Pages site if Pages is enabled for this repository.
+
+The dashboard is intentionally labelled as a **synthetic demonstration**. Its illustrative metrics and sample directory are not calculated from the private local SQLite database.
+
+## Run the Python application
+
+Requirements: Python 3.9 or later. No third-party packages are required.
+
 1. Clone or download this repository.
-2. Open the project folder in VS Code.
-3. Open the terminal in that folder.
+2. Open the repository root in VS Code.
+3. Open a terminal in that folder.
 4. Run:
 
-    python main.py
+```bash
+python main.py
+```
 
-On Windows, if python is not recognized, try py main.py.
+On Windows, use `py main.py` if `python` is not recognised.
 
 ## Menu
+
 | Option | Action |
 |---|---|
 | 1 | Add student |
@@ -41,34 +50,50 @@ On Windows, if python is not recognized, try py main.py.
 | 7 | Export records to CSV |
 | 0 | Exit |
 
-## Data and privacy
-The application starts with an empty database. It does not insert invented student records. Add records that you are authorized to store. The database is saved locally as students.db; this file is intentionally excluded from Git so personal student data is not accidentally published. CSV exports are also excluded from Git.
-
-For a clean demo, add a few clearly identified test records yourself. Do not upload real students' personal information to a public repository.
-
 ## Run automated tests
 
-Run the built-in test suite from the repository root:
+Run from the repository root:
 
-    python -m unittest discover -s tests -v
+```bash
+python -m unittest discover -s tests -v
+```
 
-The tests cover adding, reading, searching, updating, deleting, duplicate-key protection, validation, summary statistics and CSV export.
+The test suite checks adding, reading, searching, updating, deleting, duplicate roll-number protection, invalid email rejection, summary statistics and CSV export. Tests use a temporary database so they do not modify the application's local records.
+
+## Data storage and privacy
+
+- The application creates `students.db` automatically beside the Python files.
+- The database is excluded from Git by `.gitignore`.
+- CSV exports are also excluded from Git.
+- The repository does not include real student personal information. Use only records you are authorised to store; use fictional records for demonstrations.
 
 ## Project structure
-    student-management-/
-    ├── main.py              # Menu and application workflow
-    ├── student.py           # Student model and validation
-    ├── database.py          # SQLite database and CRUD operations
-    ├── studentdao.py        # Backward-compatible DAO wrapper
-    ├── student model.py     # Backward-compatible model import
-    ├── requirements.txt     # No external dependencies
-    └── README.md
 
-## Technical concepts demonstrated
-Python classes and objects, dataclasses, encapsulation, input validation, exception handling, SQLite, SQL CRUD, parameterized queries, indexing, CSV export and modular project structure.
+```text
+student-management-/
+├── assets/
+│   └── student-management-preview.svg
+├── tests/
+│   └── test_student_database.py
+├── dashboard.html
+├── database.py
+├── index.html
+├── main.py
+├── requirements.txt
+├── student.py
+├── studentdao.py
+├── student model.py
+└── style.css
+```
 
-## Limitations
-This is an educational local terminal project, not a hosted student-information system. It has no login/role management, cloud synchronization or multi-user access controls. Keep the local database private and backed up.
+## Technology and concepts
+
+Python, object-oriented programming, dataclasses, input validation, exception handling, SQLite, SQL CRUD, parameterised queries, database constraints, indexes, CSV export, unit testing, HTML and CSS.
+
+## Scope and limitations
+
+This is an educational local application and portfolio demonstration. It is not a production student-information system. It does not include authentication, role-based access, cloud hosting, multi-user concurrency management or a live connection between the sample dashboard and SQLite.
 
 ## Author
+
 Lakshay Kumar · [GitHub](https://github.com/lakshaykumar20054-debug)
