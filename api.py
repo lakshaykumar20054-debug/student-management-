@@ -1,4 +1,5 @@
 import os
+import re
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -65,6 +66,21 @@ class StudentIn(BaseModel):
         value = value.strip()
         if not value:
             raise ValueError("This field cannot be blank.")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, value):
+        value = value.lower()
+        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", value):
+            raise ValueError("Enter a valid email address.")
+        return value
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone(cls, value):
+        if not re.fullmatch(r"[0-9+()\\-\\s]{7,20}", value):
+            raise ValueError("Enter a valid phone number (7–20 characters).")
         return value
 
 def require_admin(api_key: Optional[str]):
