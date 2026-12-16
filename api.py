@@ -88,7 +88,7 @@ def health():
 def list_students():
     with connect() as con:
         rows = con.execute("""
-            SELECT roll_no, name, age, course, created_at
+            SELECT roll_no, name, age, course, email, phone, created_at
             FROM students ORDER BY created_at DESC, roll_no
         """).fetchall()
     return {"records": rows, "count": len(rows)}
